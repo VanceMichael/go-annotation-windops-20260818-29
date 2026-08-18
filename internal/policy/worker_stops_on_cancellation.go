@@ -9,7 +9,7 @@ func EvaluateWorkerStopsOnCancellation(ctx Context) (Result, error) {
 	if err := requireTenant(ctx, "policy.worker_cancel"); err != nil {
 		return Result{}, err
 	}
-	if !workerShutdownComplete(map[string]bool{"context_done": ctx.Flags["context_done"], "poll_stopped": ctx.Flags["poll_stopped"], "inflight_joined": true}) {
+	if !workerShutdownComplete(ctx.Flags) {
 		return deny("worker_shutdown_incomplete", "worker did not stop polling and join in-flight work"), nil
 	}
 	if ctx.Flags["new_job_claimed"] {
